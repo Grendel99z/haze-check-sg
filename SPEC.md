@@ -16,7 +16,7 @@ Not a forecast. Not an alerting service.
 | Audiences | Two tracks: **General** and **Higher-risk** (NEA "vulnerable persons"), choice remembered on the device. |
 | Activities | Five fixed everyday activities, each OK / Take care / Avoid, derived mechanically from NEA's wording. |
 | Trend | Per region: improving / steady / worsening vs about 3 hours ago. Our own heuristic, not NEA's. |
-| Stale data | Timestamp always visible. If the latest update is more than 2 hours old: verdict greyed out, no activity advice, "Data may be out of date". No data at all: "Unavailable" + link to haze.gov.sg. Never a verdict on data we can't vouch for. |
+| Stale data | Timestamp always visible. If the newest **reading's own hour** is more than 2 hours old (not the re-publish time), or the device clock looks wrong (behind the data, or gone backwards since the last fetch): verdict greyed out, no activity advice, "Data may be out of date". No data at all: "Unavailable" + link to haze.gov.sg. Never a verdict on data we can't vouch for. |
 | Tech | Static site, no backend, **no API key** (the open endpoint works keyless). Calls data.gov.sg directly. English only. Phone-first. No alerts, no accounts, no stored personal data. |
 
 ## Data source
@@ -43,7 +43,9 @@ Activity status rule (strenuous = jogging/cycling, kids' play/PE, outdoor work; 
 | | General Band 1/2/3/4 | Higher-risk Band 1/2/3/4 |
 |---|---|---|
 | Strenuous | OK / Take care / Avoid / Avoid | OK / Avoid / Avoid / Avoid |
-| Light | OK / OK / OK / Take care | OK / OK / Avoid / Avoid |
+| Light | OK / OK / OK / **Minimise** | OK / OK / Avoid / Avoid |
+
+("Minimise" mirrors NEA's "Minimise all outdoor activities" for Very High, which is stronger than "Take care".)
 
 ## Licence and limits (checked 2 Dec 2026)
 - **Licence:** Singapore Open Data Licence v1.0 (https://data.gov.sg/open-data-licence). Commercial and public use allowed. Requires a conspicuous notice naming the source with a link to the licence (now in the page footer, with the access date added by the app). Must not suggest official status or NEA endorsement (footer says it is an independent app).
@@ -54,7 +56,9 @@ Activity status rule (strenuous = jogging/cycling, kids' play/PE, outdoor work; 
 - Rate limits documented; refresh throttled to once per 30 s.
 
 ## Still open
-1. **"Vulnerable persons" definition.** The footnote could not be read (NEA's health-advisories page timed out; the poster PDF could not be extracted). A search summary suggests the elderly, pregnant women, children and people with chronic heart/lung disease, but that is **not confirmed on a primary page**. The page hint says "groups such as" and links to haze.gov.sg. Confirm by reading the footnote or the poster by eye.
+1. **"Vulnerable persons" definition.** The footnote could not be read (NEA's health-advisories page timed out; the poster PDF could not be extracted). A search summary suggests the elderly, pregnant women, children and people with chronic heart/lung disease, but that is **not confirmed on a primary page**, so the page does not list any groups; it only links to haze.gov.sg. Confirm by reading the footnote or the poster by eye, then add the list.
+
+**Known limit:** the browser can't read the API server's `Date` header (CORS), so the app can't get a trusted clock. It catches a device clock that is behind the data or that has gone backwards, but a clock that is wrong in a consistent way and still plausible can't be detected.
 2. **Region hints** (which neighbourhoods are in "East" etc.). NEA's region definitions were not found, so none are shown.
 3. **Dropped activity:** "opening windows / drying laundry". NEA gives no guidance on it, so it is not in v1.
 4. **Medical disclaimer wording** is a draft and should be reviewed by someone qualified.

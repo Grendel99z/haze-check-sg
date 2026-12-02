@@ -46,7 +46,7 @@
   var STATUS = {
     general: {
       hard:  { 1: 'ok', 2: 'care',  3: 'avoid', 4: 'avoid' },
-      light: { 1: 'ok', 2: 'ok',    3: 'ok',    4: 'care' }
+      light: { 1: 'ok', 2: 'ok',    3: 'ok',    4: 'minimise' }   // NEA: "Minimise all outdoor activities"
     },
     sensitive: {
       hard:  { 1: 'ok', 2: 'avoid', 3: 'avoid', 4: 'avoid' },
@@ -57,6 +57,7 @@
   var STATUS_LABEL = {
     ok:    { text: 'OK',        icon: '✓' },
     care:  { text: 'Take care', icon: '!' },
+    minimise: { text: 'Minimise', icon: '!' },
     avoid: { text: 'Avoid',     icon: '✕' }
   };
 

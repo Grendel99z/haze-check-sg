@@ -88,6 +88,9 @@
   }
 
   // Our own heuristic (not NEA's): "steady" unless the change is both >= 5 and >= 15%.
+  // While both readings are in the Normal band the bar is higher (>= 15), so small wobbles in
+  // clean air (e.g. 2 to 8) are not called "Worsening".
+  var NORMAL_MAX = 55;
   function trendFor(data, region) {
     if (!data || !data.earlier) return null;
     var now = data.latest.readings[region];
@@ -95,6 +98,7 @@
     if (now === null || then === null || now === undefined || then === undefined) return null;
     var diff = now - then;
     var threshold = Math.max(5, 0.15 * then);
+    if (now <= NORMAL_MAX && then <= NORMAL_MAX) threshold = Math.max(threshold, 15);
     if (diff >= threshold) return 'worse';
     if (diff <= -threshold) return 'better';
     return 'steady';
