@@ -13,7 +13,7 @@ Not a forecast. Not an alerting service.
 | Time frame | "Right now" only. Hourly data; no forecast. |
 | Regions | All five (north, west, central, east, south) shown at once on an approximate SVG map, tap to select. A plain list (worst first) sits underneath for screen readers and anyone who can't use the map. |
 | Verdict | NEA's 1-hour PM2.5 bands (below). Never contradict NEA. |
-| Audiences | Two tracks: **General** and **Higher-risk** (NEA "vulnerable persons"), choice remembered on the device. |
+| Audiences | Two tracks named as NEA names them: **Healthy persons** and **Vulnerable persons**, choice remembered on the device. The page tells unsure users to pick Vulnerable persons (stricter). |
 | Activities | Five fixed everyday activities, each OK / Take care / Avoid, derived mechanically from NEA's wording. |
 | Trend | Per region: improving / steady / worsening vs about 3 hours ago. Our own heuristic, not NEA's. |
 | Stale data | Timestamp always visible. If the newest **reading's own hour** is more than 2 hours old (not the re-publish time), or the device clock looks wrong (behind the data, or gone backwards since the last fetch): verdict greyed out, no activity advice, "Data may be out of date". No data at all: "Unavailable" + link to haze.gov.sg. Never a verdict on data we can't vouch for. |
@@ -40,7 +40,7 @@ Verified behaviours (tested 2 Dec 2026):
 
 Activity status rule (strenuous = jogging/cycling, kids' play/PE, outdoor work; light = walking/commuting, outdoor dining):
 
-| | General Band 1/2/3/4 | Higher-risk Band 1/2/3/4 |
+| | Healthy persons, Band 1/2/3/4 | Vulnerable persons, Band 1/2/3/4 |
 |---|---|---|
 | Strenuous | OK / Take care / Avoid / Avoid | OK / Avoid / Avoid / Avoid |
 | Light | OK / OK / OK / **Minimise** | OK / OK / Avoid / Avoid |
